@@ -141,7 +141,6 @@ footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:.85rem}
         <select name="acomp"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
       </label>
       <label>Nome dos acompanhantes<input name="nomesAcomp" placeholder="Opcional"></label>
-      <label>Restrições alimentares<input name="restricao" placeholder="Ex.: vegetariano, sem glúten, alergia a…"></label>
     </div>
     <label>Recado para os noivos<textarea name="recado" rows="3"></textarea></label>
     <button class="pill lg" type="submit">Enviar confirmação</button>
@@ -225,7 +224,6 @@ $("rsvp").addEventListener("submit", e => {
   t += "Presença: " + (vai ? "Confirmada ✅" : "Não poderei ir") + "\n";
   if (vai){
     t += "Acompanhantes: " + f.get("acomp") + (f.get("nomesAcomp") ? " (" + f.get("nomesAcomp") + ")" : "") + "\n";
-    t += "Restrições alimentares: " + (f.get("restricao") || "nenhuma") + "\n";
   }
   if (f.get("recado")) t += "Recado: " + f.get("recado") + "\n";
   window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(t), "_blank", "noopener");
