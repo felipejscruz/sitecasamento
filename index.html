@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nosso Casamento · 18 de setembro de 2027</title>
+<meta name="claude:search" content="Site de casamento com capa em foto de tela cheia do casal, menu no topo, monograma, botão terracota de confirmar presença, contagem regressiva até 18 de setembro de 2027, informações da festa e RSVP enviado por WhatsApp. Visual romântico e moderno, pensado para celular. Também conhecido como convite online ou wedding website.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f3f6f8; --surface:#ffffff; --text:#2a3640; --muted:#6b7c88; --line:#d8e2e9;
+  --accent:#4a7595; --accent-2:#3f6785; --sky:#6f9470;
+  --btn:#b5694f; --btn-hover:#9a553d;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#121a20; --surface:#1b252d; --text:#e8eff4; --muted:#a3b4c0; --line:#2b3a45; --accent:#7fb0d4; --accent-2:#a5c8e2; --sky:#9cc09a; --btn:#c9795c; --btn-hover:#dd9478; color-scheme:dark;}
+}
+:root[data-theme="dark"]{--bg:#121a20; --surface:#1b252d; --text:#e8eff4; --muted:#a3b4c0; --line:#2b3a45; --accent:#7fb0d4; --accent-2:#a5c8e2; --sky:#9cc09a; --btn:#c9795c; --btn-hover:#dd9478; color-scheme:dark;}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Montserrat',system-ui,sans-serif;font-weight:300;line-height:1.7}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;margin:0}
+
+/* barra superior */
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;transition:background .3s}
+.top.solid{background:rgba(20,26,22,.92);backdrop-filter:blur(8px)}
+.icon-btn{width:42px;height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);backdrop-filter:blur(6px);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.icon-btn svg{width:20px;height:20px}
+.mono{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.7);color: var(--on-accent);display:flex;align-items:center;justify-content:center;font:500 .8rem 'Cormorant Garamond',serif;letter-spacing:.08em;text-decoration:none}
+.pill{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--btn);color:#fff;font:600 .72rem 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer}
+.pill:hover{background:var(--btn-hover)}
+.pill.sm{padding:11px 16px;font-size:.68rem}
+.pill.lg{padding:16px 34px;font-size:.78rem}
+
+/* menu */
+.menu{position:fixed;inset:0;z-index:30;background:rgba(20,16,14,.96);display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.menu.open{display:flex}
+.menu a{color:#fff;text-decoration:none;font:400 2rem 'Cormorant Garamond',serif}
+.menu .close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:16px}
+
+/* capa */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:90px 24px 60px;
+  background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,.55) 100%),var(--foto,linear-gradient(180deg,#6d6761 0%,#8f857b 45%,#5c4a3a 80%,#3a2f25 100%));background-size:cover;background-position:center}
+.hero small{letter-spacing:.35em;text-transform:uppercase;font-size:.68rem;font-weight:500}
+.hero h1{font-size:clamp(3rem,14vw,5.5rem);line-height:1.05;margin:14px 0 10px;font-weight:500}
+.hero .info{letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;line-height:2}
+.hero .pill{margin-top:34px}
+
+/* seções */
+section.blk{max-width:720px;margin:0 auto;padding:72px 24px;text-align:center}
+h2{font-size:2.4rem;color:var(--accent)}
+.divider{width:48px;height:1px;background:var(--sky);margin:14px auto 28px}
+.count{display:flex;gap:10px;justify-content:center}
+.count div{flex:1;max-width:100px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 4px}
+.count b{display:block;font:600 2rem 'Cormorant Garamond',serif;color:var(--sky)}
+.count span{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.photo{aspect-ratio:4/3;width:100%;border:1px dashed var(--accent);border-radius:16px;display:flex;align-items:center;justify-content:center;color:var(--muted);background:var(--surface);margin:0 0 24px;font-size:.85rem;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 18px}
+.card h3{font-size:1.5rem;color:var(--sky)}
+.card p{margin:6px 0 0;color:var(--muted);font-size:.9rem}
+form{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:left;display:grid;gap:16px}
+label{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:grid;gap:6px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:400 1rem 'Montserrat',sans-serif}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:12px;text-transform:none;letter-spacing:0;font-size:.92rem;color:var(--text);cursor:pointer}
+.choice input{width:auto}
+.msg{color:var(--muted);font-size:.82rem}
+footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <button class="icon-btn" id="abrir" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="mono" href="#inicio" id="mono">A&amp;B</a>
+  <a class="pill sm" href="#presenca">Confirmar</a>
+</header>
+
+<nav class="menu" id="menu" aria-label="Menu">
+  <button class="icon-btn close" id="fechar" aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <a href="#inicio">Início</a><a href="#historia">Nossa história</a><a href="#festa">A festa</a><a href="#presenca">Confirmar presença</a>
+</nav>
+
+<main>
+<section class="hero" id="inicio">
+  <small>Vamos casar</small>
+  <h1 id="nomes"></h1>
+  <div class="info"><div id="dataCurta"></div><div id="cidade"></div></div>
+  <a class="pill lg" href="#presenca">Confirmar presença</a>
+</section>
+
+<section class="blk" id="contagem">
+  <h2>Contagem regressiva</h2><div class="divider"></div>
+  <div class="count" id="count"></div>
+</section>
+
+<section class="blk" id="historia">
+  <h2>Nossa história</h2><div class="divider"></div>
+  <div class="photo"><img src="img/historia.png" alt="Foto do casal"></div>
+  <p id="historiaTxt"></p>
+</section>
+
+<section class="blk" id="festa">
+  <h2>Cerimônia e festa</h2><div class="divider"></div>
+  <p id="qdata"></p>
+  <div class="grid">
+    <div class="card">
+      <h3>Cerimônia</h3>
+      <p><b id="cerHora"></b></p>
+      <p id="cerNome"></p>
+      <p id="cerEnd"></p>
+      <p style="margin-top:16px"><a class="pill sm" id="cerMapa" href="#" target="_blank" rel="noopener">Ver no mapa</a></p>
+    </div>
+    <div class="card">
+      <h3>Festa</h3>
+      <p><b id="fesHora"></b></p>
+      <p id="fesNome"></p>
+      <p id="fesEnd"></p>
+      <p style="margin-top:16px"><a class="pill sm" id="fesMapa" href="#" target="_blank" rel="noopener">Ver no mapa</a></p>
+    </div>
+  </div>
+  <p style="margin-top:28px">Traje: <b id="qtraje"></b></p>
+</section>
+
+<section class="blk" id="presenca">
+  <h2>Confirmação de presença</h2><div class="divider"></div>
+  <p>Sua presença é muito importante para nós. Responda até <b id="prazo"></b>.</p>
+  <form id="rsvp">
+    <label>Seu nome completo<input name="nome" required autocomplete="name"></label>
+    <div class="choice">
+      <label><input type="radio" name="vai" value="sim" checked> Vou com alegria</label>
+      <label><input type="radio" name="vai" value="nao"> Não poderei ir</label>
+    </div>
+    <div id="extra" style="display:grid;gap:16px">
+      <label>Acompanhantes (além de você)
+        <select name="acomp"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+      </label>
+      <label>Nome dos acompanhantes<input name="nomesAcomp" placeholder="Opcional"></label>
+      <label>Restrições alimentares<input name="restricao" placeholder="Ex.: vegetariano, sem glúten, alergia a…"></label>
+    </div>
+    <label>Recado para os noivos<textarea name="recado" rows="3"></textarea></label>
+    <button class="pill lg" type="submit">Enviar confirmação</button>
+    <div class="msg">Ao enviar, o WhatsApp dos noivos abrirá com a sua resposta pronta. É só tocar em enviar.</div>
+  </form>
+</section>
+</main>
+<footer id="rodape"></footer>
+
+<script>
+/* ====== EDITE AQUI ====== */
+const CONFIG = {
+  noivo1: "Fábia",
+  noivo2: "Felipe",
+  dataISO: "2027-09-18T16:00:00-03:00",
+  dataCurta: "18 · Setembro · 2027",
+  dataTexto: "Sábado, 18 de setembro de 2027",
+  cerimonia: {
+    horario: "20h",
+    nome: "Igreja Matriz Santo Antônio",
+    endereco: "R. Prof. Antoninho, 4 - São João da Ponte, MG, 39430-000",
+    mapaUrl: "https://maps.app.goo.gl/3b5xy5VChBVrkY3j7"
+  },
+  festa: {
+    horario: "22h",
+    nome: "Clube do Lucílio",
+    endereco: "São João da Ponte, MG,",
+    mapaUrl: "https://maps.app.goo.gl/txQDWuZkKtBfyNs77"
+  },
+  cidade: "São João da Ponte",
+  traje: "Esporte fino",
+  prazo: "01 de agosto de 2027",
+  whatsapp: "5538998430392", // DDI + DDD + número, só dígitos
+  historia: "Sem roteiro, sem pressa, apenas duas histórias que se encontraram e um amor que escolheram ser para sempre.",
+  fotoCapa: "img/capavertical.png" // foto da capa (será embutida quando você enviar)
+};
+/* ======================== */
+const $ = id => document.getElementById(id);
+$("nomes").textContent = CONFIG.noivo1 + " & " + CONFIG.noivo2;
+$("mono").textContent = CONFIG.noivo1[0] + "&" + CONFIG.noivo2[0];
+$("dataCurta").textContent = CONFIG.dataCurta; $("cidade").textContent = CONFIG.cidade;
+$("qdata").textContent = CONFIG.dataTexto; $("qtraje").textContent = CONFIG.traje;
+[["cer", CONFIG.cerimonia], ["fes", CONFIG.festa]].forEach(([p, o]) => {
+  $(p + "Hora").textContent = o.horario;
+  $(p + "Nome").textContent = o.nome;
+  $(p + "End").textContent = o.endereco;
+  $(p + "Mapa").href = o.mapaUrl;
+});
+$("prazo").textContent = CONFIG.prazo; $("historiaTxt").textContent = CONFIG.historia;
+$("rodape").textContent = CONFIG.noivo1 + " & " + CONFIG.noivo2 + " · 18/09/2027";
+document.title = CONFIG.noivo1 + " & " + CONFIG.noivo2 + " · Casamento";
+if (CONFIG.fotoCapa) document.querySelector(".hero").style.setProperty("--foto", "url('" + CONFIG.fotoCapa + "')");
+
+const menu = $("menu");
+$("abrir").onclick = () => menu.classList.add("open");
+$("fechar").onclick = () => menu.classList.remove("open");
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.remove("open")));
+const bar = $("top");
+const onScroll = () => bar.classList.toggle("solid", window.scrollY > window.innerHeight * 0.6);
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+function tick(){
+  const diff = new Date(CONFIG.dataISO) - new Date();
+  const el = $("count");
+  if (diff <= 0){ el.textContent = "Hoje é o grande dia! 💍"; return; }
+  const d = Math.floor(diff/864e5), h = Math.floor(diff/36e5)%24, m = Math.floor(diff/6e4)%60, s = Math.floor(diff/1e3)%60;
+  el.innerHTML = [[d,"dias"],[h,"horas"],[m,"min"],[s,"seg"]].map(([v,l]) => "<div><b>"+v+"</b><span>"+l+"</span></div>").join("");
+}
+tick(); setInterval(tick, 1000);
+
+document.querySelectorAll('input[name="vai"]').forEach(r => r.addEventListener("change", () => {
+  $("extra").style.display = document.querySelector('input[name="vai"]:checked').value === "sim" ? "grid" : "none";
+}));
+
+$("rsvp").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const vai = f.get("vai") === "sim";
+  let t = "Olá! Confirmação de presença para o casamento de " + CONFIG.noivo1 + " e " + CONFIG.noivo2 + ".\n\n";
+  t += "Nome: " + f.get("nome") + "\n";
+  t += "Presença: " + (vai ? "Confirmada ✅" : "Não poderei ir") + "\n";
+  if (vai){
+    t += "Acompanhantes: " + f.get("acomp") + (f.get("nomesAcomp") ? " (" + f.get("nomesAcomp") + ")" : "") + "\n";
+    t += "Restrições alimentares: " + (f.get("restricao") || "nenhuma") + "\n";
+  }
+  if (f.get("recado")) t += "Recado: " + f.get("recado") + "\n";
+  window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(t), "_blank", "noopener");
+});
+</script>
+</body>
+</html>
